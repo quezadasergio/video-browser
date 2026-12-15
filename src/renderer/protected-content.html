@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protected content</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #111113;
+        color: #f2f2f7;
+        padding: 24px;
+      }
+      .card {
+        max-width: 520px;
+        background: #1c1c1e;
+        border: 1px solid #3a3a40;
+        border-radius: 12px;
+        padding: 24px;
+        line-height: 1.5;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      p {
+        margin: 0 0 10px;
+        color: #c7c7cc;
+      }
+      .ok {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(48, 209, 88, 0.15);
+        color: #30d158;
+        font-weight: 600;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Protected content</h1>
+      <p>
+        Sites that use DRM (Widevine) need protected content playback. In Video Browser this is
+        enabled automatically via the Widevine CDM.
+      </p>
+      <p>
+        There is no Chrome settings page here — you do not need to change
+        <code>chrome://settings/content/protectedContent</code>.
+      </p>
+      <div class="ok">Allowed for sites in this app</div>
+    </div>
+  </body>
+</html>

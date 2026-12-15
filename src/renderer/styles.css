@@ -1,0 +1,364 @@
+:root {
+  --bg: #1c1c1e;
+  --bg-elevated: #2a2a2e;
+  --border: #3a3a40;
+  --text: #f2f2f7;
+  --text-muted: #9a9aa3;
+  --accent: #0a84ff;
+  --record: #ff3b30;
+  --record-hover: #ff6961;
+  --danger: #ff453a;
+  --focus: #64d2ff;
+  --radius: 8px;
+  --toolbar-h: 48px;
+  --font: "Segoe UI", "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  user-select: none;
+}
+
+.toolbar {
+  height: var(--toolbar-h);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 0;
+  background: linear-gradient(180deg, #252528 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag,
+.no-drag * {
+  -webkit-app-region: no-drag;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+body.platform-darwin .traffic-spacer {
+  width: 72px;
+  flex-shrink: 0;
+}
+
+body:not(.platform-darwin) .traffic-spacer {
+  width: 8px;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.icon-btn,
+.action-btn,
+.secondary-btn,
+.primary-btn,
+.win-btn {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  background: transparent;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.icon-btn.audio-btn.active {
+  color: var(--accent);
+}
+
+.icon-btn.audio-btn:not(.active) {
+  color: var(--text-muted);
+}
+
+.url-form {
+  min-width: 0;
+}
+
+#url-input {
+  width: 100%;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #111113;
+  color: var(--text);
+  padding: 0 14px;
+  outline: none;
+  font: inherit;
+  user-select: text;
+}
+
+#url-input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px rgba(100, 210, 255, 0.25);
+}
+
+.action-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.action-btn.record {
+  background: var(--record);
+  color: #fff;
+}
+
+.action-btn.record:hover:not(:disabled) {
+  background: var(--record-hover);
+}
+
+.action-btn.record.recording {
+  background: #5a1210;
+  color: #ff8a80;
+  box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.5);
+}
+
+.action-btn.stop {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.action-btn.stop:hover:not(:disabled) {
+  background: #34343a;
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.window-controls {
+  display: flex;
+  align-items: stretch;
+  margin-left: 4px;
+  height: 48px;
+}
+
+.win-btn {
+  width: 46px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  border-radius: 0;
+}
+
+.win-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.win-btn.close:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Must stay inside toolbar height — BrowserView covers everything below it */
+.toast {
+  position: fixed;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  max-width: min(420px, 46vw);
+  max-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #111827;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast a,
+.toast button.linkish {
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.options-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.options-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.options-form {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field input[type="text"],
+.field select {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #141416;
+  color: var(--text);
+  padding: 0 10px;
+  font: inherit;
+  outline: none;
+}
+
+.field input[type="text"]:focus,
+.field select:focus {
+  border-color: var(--focus);
+}
+
+.field input[readonly] {
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.options-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.secondary-btn,
+.primary-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.secondary-btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.secondary-btn:hover {
+  background: #34343a;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+}
+
+body.recording #btn-record {
+  pointer-events: none;
+}

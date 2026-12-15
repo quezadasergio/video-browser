@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Options</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      html,
+      body {
+        background: #222226;
+        overflow: auto;
+      }
+
+      .options-window {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .options-window .options-header {
+        -webkit-app-region: drag;
+      }
+
+      .options-window .options-header .icon-btn {
+        -webkit-app-region: no-drag;
+      }
+
+      .options-window .options-form {
+        -webkit-app-region: no-drag;
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="options-window">
+      <div class="options-header">
+        <h2 id="options-title">Options</h2>
+        <button type="button" id="btn-options-close" class="icon-btn" title="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              fill="currentColor"
+              d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <form id="options-form" class="options-form">
+        <label class="field">
+          <span class="field-label">Save folder</span>
+          <div class="row">
+            <input id="opt-directory" type="text" readonly />
+            <button type="button" id="btn-choose-dir" class="secondary-btn">Browse…</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Filename template</span>
+          <input id="opt-template" type="text" spellcheck="false" />
+          <span class="hint">Tokens: {YYYY} {MM} {DD} {HH} {mm} {ss}</span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Quality</span>
+          <select id="opt-quality">
+            <option value="720p30">720p · 30 fps</option>
+            <option value="1080p30">1080p · 30 fps</option>
+            <option value="1080p60">1080p · 60 fps</option>
+            <option value="native30">Native · 30 fps</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Output format</span>
+          <select id="opt-format">
+            <option value="mp4">MP4 (default)</option>
+            <option value="webm">WebM</option>
+          </select>
+        </label>
+
+        <label class="field toggle-field">
+          <span class="field-label">Use hardware acceleration when available</span>
+          <div class="toggle-row">
+            <input id="opt-hwaccel" type="checkbox" />
+            <span class="hint restart-hint">Applies on restart</span>
+          </div>
+        </label>
+
+        <div class="options-actions">
+          <button type="button" id="btn-options-cancel" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

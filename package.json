@@ -1,0 +1,65 @@
+{
+  "name": "video-browser",
+  "version": "1.0.0",
+  "description": "Minimal browser that records page content to video",
+  "main": "src/main/main.js",
+  "author": "video-browser",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/ensure-electron.js",
+    "start": "node scripts/ensure-electron.js && electron .",
+    "sign-vmp": "python3 -m castlabs_evs.vmp sign-pkg node_modules/electron/dist",
+    "verify-vmp": "python3 -m castlabs_evs.vmp verify-pkg node_modules/electron/dist",
+    "clear-profile": "node scripts/clear-profile.js"
+  },
+  "build": {
+    "appId": "com.videobrowser.app",
+    "productName": "Video Browser",
+    "electronVersion": "35.1.4",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "scripts/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/ffmpeg-static/**"
+    ],
+    "extraResources": [],
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Video"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "ffmpeg-static": "^5.2.0",
+    "fluent-ffmpeg": "^2.1.3"
+  },
+  "devDependencies": {
+    "electron": "github:castlabs/electron-releases#v35.1.4+wvcus",
+    "electron-builder": "^25.1.8"
+  }
+}

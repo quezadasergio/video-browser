@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+release/
+dist/
+.DS_Store
+*.log
+.temp/
+tmp/
+.idea/
+.vscode/
+*.webm
+*.mp4

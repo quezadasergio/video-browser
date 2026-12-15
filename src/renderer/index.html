@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Browser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="toolbar" class="toolbar">
+      <div class="toolbar-left drag-region">
+        <div class="traffic-spacer" aria-hidden="true"></div>
+        <div class="nav-group no-drag">
+          <button type="button" id="btn-back" class="icon-btn" title="Back" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+            </svg>
+          </button>
+          <button type="button" id="btn-forward" class="icon-btn" title="Forward" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </button>
+          <button type="button" id="btn-reload" class="icon-btn" title="Reload">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5a5 5 0 0 1-8.66 3.42L7.1 16.66A7 7 0 0 0 19 12c0-1.87-.74-3.6-2.35-5.65z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <form id="url-form" class="url-form no-drag" autocomplete="off">
+        <input
+          id="url-input"
+          type="text"
+          spellcheck="false"
+          placeholder="Enter URL"
+          aria-label="Address bar"
+        />
+      </form>
+
+      <div class="toolbar-right no-drag">
+        <button type="button" id="btn-record" class="action-btn record" title="Start recording">
+          Record
+        </button>
+        <button type="button" id="btn-stop" class="action-btn stop" title="Stop recording" disabled>
+          Stop
+        </button>
+        <button
+          type="button"
+          id="btn-audio"
+          class="icon-btn audio-btn active"
+          title="Page audio capture: On"
+          aria-pressed="true"
+        >
+          <svg class="icon-audio-on" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+            />
+          </svg>
+          <svg class="icon-audio-off" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" hidden>
+            <path
+              fill="currentColor"
+              d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4 9.91 6.09 12 8.18V4z"
+            />
+          </svg>
+        </button>
+        <button type="button" id="btn-options" class="icon-btn" title="Options">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.07 7.07 0 0 0-1.62-.94l-.36-2.54A.48.48 0 0 0 14 2h-4a.48.48 0 0 0-.48.41l-.36 2.54c-.59.22-1.14.52-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.25 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.37 14.5a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.3.59.22l2.39-.96c.5.42 1.05.76 1.62.94l.36 2.54c.05.24.24.41.48.41h4c.24 0 .44-.17.48-.41l.36-2.54c.59-.22 1.14-.52 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"
+            />
+          </svg>
+        </button>
+
+        <div class="window-controls" id="window-controls" hidden>
+          <button type="button" id="btn-min" class="win-btn" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 12 12" width="10" height="10"><rect y="5" width="12" height="1.5" fill="currentColor" /></svg>
+          </button>
+          <button type="button" id="btn-max" class="win-btn" title="Maximize" aria-label="Maximize">
+            <svg viewBox="0 0 12 12" width="10" height="10"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+          </button>
+          <button type="button" id="btn-close" class="win-btn close" title="Close" aria-label="Close">
+            <svg viewBox="0 0 12 12" width="10" height="10">
+              <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status-toast" class="toast" hidden role="status"></div>
+
+    <script src="recorder.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
