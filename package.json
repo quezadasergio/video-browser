@@ -10,12 +10,7 @@
     "start": "node scripts/ensure-electron.js && electron .",
     "sign-vmp": "python3 -m castlabs_evs.vmp sign-pkg node_modules/electron/dist",
     "verify-vmp": "python3 -m castlabs_evs.vmp verify-pkg node_modules/electron/dist",
-    "clear-profile": "node scripts/clear-profile.js",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder",
-    "dist:mac": "electron-builder --mac",
-    "dist:win": "electron-builder --win",
-    "dist:linux": "electron-builder --linux"
+    "clear-profile": "node scripts/clear-profile.js"
   },
   "build": {
     "appId": "com.videobrowser.app",
